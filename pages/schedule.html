@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+    Comic-Con Personal Schedule Page
+    Author: John Gabriel
+    Course: Web Design 101 - Project 3
+-->
+<html lang="en">
+
+<head>
+    <!-- Document metadata, stylesheet, and deferred JavaScript -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Schedule | Comic-Con</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../script/script.js" defer></script>
+</head>
+
+<body>
+    <!-- Page header with main title and subtitle -->
+    <header id="site-header">
+        <div>
+            <h1>Personal Schedule</h1>
+            <p id="p-note">Get ready to enjoy an amazing convention!</p>
+        </div>
+    </header>
+
+    <!-- Primary site navigation -->
+    <nav id="site-navigation" aria-label="Main navigation" data-page="schedule">
+        <ul class="site-nav">
+            <li><a href="../index.html">Session Registration</a></li>
+            <li><a href="schedule.html" aria-current="page">Convention Schedule</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main page content -->
+    <main>
+        <!-- Schedule overview description -->
+        <p id="description">
+            Whether you're ready to enjoy your time cosplaying, eating great food, working on your world-building or
+            improving your anime trivia, prepare for the best time at Comic-Con.
+        </p>
+
+        <!-- Horizontally scrollable wrapper for the booked sessions table -->
+        <div class="table-wrapper">
+            <table id="tableheader">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Session</th>
+                        <th>Timeslots</th>
+                        <th>Fandom</th>
+                        <th>Cosplay Notes</th>
+                        <th>Remove Session</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dynamically populated rows go here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Button to clear all saved reservations from localStorage -->
+        <button type="button" id="clearAll">Clear Table</button>
+
+        <!-- Convention banner image and reminder -->
+        <div id="scheduleBlock">
+            <img id="scheduleImage" src="../images/ConBanner.webp"
+                alt="A Comic-Con event styled in gorgeous anime styling.">
+            <p>
+                Enjoy the Con and don't forget to bring some money for food and drinks!
+            </p>
+        </div>
+    </main>
+
+    <!-- Page footer displaying the live total session count -->
+    <footer id="footer">
+        <p>Comic-Con Personal Schedule &bull; Total Sessions: <strong id="footerTotalSessions">0</strong> &bull;
+            Comic-Con Scheduler | John Gabriel @2026</p>
+    </footer>
+</body>
+
+</html>

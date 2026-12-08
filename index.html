@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+    Comic-Con Session Registration Page
+    Author: John Gabriel
+    Course: Web Design 101 - Project 3
+-->
+<html lang="en">
+
+<head>
+    <!-- Document metadata, stylesheet, and deferred JavaScript -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/styles.css">
+    <title>Session Registration</title>
+    <script src="./script/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Page header with main title and subtitle -->
+    <header id="site-header">
+        <h1>Session Registration</h1>
+        <p id="p-note">Registration for Comic-Con</p>
+    </header>
+
+    <!-- Primary site navigation -->
+    <nav id="site-navigation" aria-label="Main navigation" data-page="home">
+        <ul class="site-nav">
+            <li><a href="index.html" aria-current="page">Session Registration</a></li>
+            <li><a href="./pages/schedule.html">Convention Schedule</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main page content -->
+    <main>
+
+        <!-- Introductory instructions for attendees -->
+        <p id="description">There are many slots open for anyone to join our events. Please fill out the
+            form below and prepare to have
+            an amazing time with other enthusiasts. Please enjoy the convention and have a great time. Anyone is welcome
+            so make sure you register before the deadline.</p>
+
+        <!-- Session registration form -->
+        <form id="registrationForm" novalidate>
+            <!-- Attendee contact details -->
+            <div id="attendant-name">
+                <label for="name">Attendee Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Attendee Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <!-- Event session selection -->
+            <div id="sessions-group">
+                <label for="sessions">Choose a session:</label>
+                <select name="sessions" id="sessions" required>
+                    <option value="">Choose a Session</option>
+                    <option value="Diverse Storytelling">Diverse Storytelling</option>
+                    <option value="Anime EXPO">Anime EXPO</option>
+                    <option value="Worldbuilding">Worldbuilding</option>
+                    <option value="Mythology of Heroes">Mythology of Heroes</option>
+                    <option value="Cosplay Building 101">Cosplay Building 101</option>
+                    <option value="International Comics">International Comics</option>
+                </select>
+            </div>
+            <!-- Available timeslot checkboxes -->
+            <fieldset id="checkbox">
+                <legend>Check a timeslot to book your session:</legend>
+                <div class="timeslot-option">
+                    <input type="checkbox" name="timeslot" id="timeslot1" value="9 AM"><label for="timeslot1">9
+                        AM</label>
+                </div>
+                <div class="timeslot-option">
+                    <input type="checkbox" name="timeslot" id="timeslot2" value="11 AM"><label for="timeslot2">11
+                        AM</label>
+                </div>
+                <div class="timeslot-option">
+                    <input type="checkbox" name="timeslot" id="timeslot3" value="1 PM"><label for="timeslot3">1
+                        PM</label>
+                </div>
+                <div class="timeslot-option">
+                    <input type="checkbox" name="timeslot" id="timeslot4" value="3 PM"><label for="timeslot4">3
+                        PM</label>
+                </div>
+                <div class="timeslot-option">
+                    <input type="checkbox" name="timeslot" id="timeslot5" value="5 PM"><label for="timeslot5">5
+                        PM</label>
+                </div>
+            </fieldset>
+            <!-- Fandom category selection -->
+            <div id="fandom-group">
+                <label for="fandom">Choose a Fandom Category:</label>
+                <select name="fandom" id="fandom" required>
+                    <option value="">Choose a Fandom Category</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Superheroes">Superheroes</option>
+                    <option value="Gaming">Gaming</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Fantasy">Fantasy</option>
+                </select>
+            </div>
+            <!-- Optional cosplay notes area -->
+            <div id="cosplaynotes-group">
+                <label for="cosplaynotes">Cosplay Notes:</label>
+                <textarea name="cosplaynotes" id="cosplaynotes"></textarea>
+            </div>
+            <!-- Validation error message -->
+            <p id="formError" aria-live="polite"></p>
+            <button type="submit">Submit &amp; View Reservations</button>
+        </form>
+
+        <!-- Featured convention cosplayers image and caption -->
+        <div id="imageBlock">
+            <img id="indexImage" src="images/cosplayers.jpg"
+                alt="An AI version of cosplayers at Comic-Con. Everyone is smiling and wearing popular characters cosplays.">
+            <p>
+                A group of cosplayers enjoying last year's events. It is a great time for everyone and we can't wait to
+                see you this year!
+            </p>
+        </div>
+    </main>
+
+    <!-- Page footer -->
+    <footer id="footer">
+        <p>
+            Comic-Con Registration | John Gabriel @2026
+        </p>
+    </footer>
+</body>
+
+</html>

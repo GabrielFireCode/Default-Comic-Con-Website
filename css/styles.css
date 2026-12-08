@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Comic-Con Registration & Schedule Stylesheet
+   Author: John Gabriel
+   Course: Web Design 101 - Project 3
+   ========================================================================== */
+
+/* Google Fonts: Comic Neue (body) and Gabriela (headings) */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Gabriela&display=swap');
+
+/* Theme color variables */
+:root {
+    --black: #111111;
+    --white: #eeeeee;
+    --red: #c8101c;
+    --yellow: #cfb626;
+    --blue: #0077ff;
+    --ice: #309cc7;
+    --font: #333333;
+    --peach: #ecb474;
+    --gold: #f8ba0f;
+}
+
+/* Global box-sizing reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Base page layout and gradient background */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Comic Neue", cursive;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--font);
+    background-color: #309cc7;
+    background-image: linear-gradient(90deg, rgba(48, 156, 199, 1) 0%, rgba(54, 227, 126, 1) 50%, rgba(222, 202, 24, 1) 99%);
+    line-height: 1.5;
+}
+
+/* Centered main content container (expands to keep footer at bottom) */
+main {
+    flex: 1;
+    max-width: 900px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+/* Page header title and subtitle note */
+h1 {
+    font-family: "Gabriela", serif;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--black);
+    line-height: 1em;
+    background-color: var(--white);
+    width: 300px;
+    margin-inline: auto;
+    text-align: center;
+    border: 4px solid var(--yellow);
+}
+
+#p-note {
+    color: var(--black);
+    text-align: center;
+    text-decoration: underline;
+    font-weight: bold;
+    background-color: var(--white);
+    width: 300px;
+    margin-inline: auto;
+    border: 4px solid var(--yellow);
+}
+
+/* Primary navigation bar and link states */
+#site-navigation {
+    background-color: var(--white);
+    border: 4px solid var(--peach);
+    padding: 1rem 1.25rem;
+    display: flex;
+    color: var(--black);
+}
+
+#site-navigation a {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    color: var(--black);
+    text-decoration: none;
+    background-color: var(--gold);
+    border: 3px solid var(--peach);
+}
+
+/* Highlight active navigation page */
+#site-navigation a[aria-current="page"] {
+    color: var(--white);
+    background-color: var(--blue);
+    border-color: var(--ice);
+}
+
+#site-navigation a:hover {
+    background-color: var(--red);
+    color: var(--white);
+}
+
+.site-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Intro description banner */
+#description {
+    color: var(--black);
+    background-color: var(--white);
+    font-weight: 500;
+    text-align: center;
+    border: 4px solid var(--yellow);
+}
+
+/* Registration form container and input groups */
+#registrationForm {
+    background-color: var(--white);
+    border: 4px solid var(--yellow);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    gap: 1.25rem;
+}
+
+#attendant-name,
+#sessions-group,
+#fandom-group,
+#cosplaynotes-group {
+    text-align: center;
+}
+
+#sessions-group,
+#cosplaynotes-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.timeslot-option {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Site footer */
+#footer {
+    width: 100%;
+    background-color: var(--white);
+    text-align: center;
+    border: 2px solid var(--gold);
+}
+
+/* Responsive table wrapper and schedule table styling */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#tableheader {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    border: 4px solid var(--gold);
+}
+
+#tableheader th,
+#tableheader td {
+    border: 1px solid var(--black);
+    padding: 1.5rem;
+}
+
+/* Clear table and row removal buttons */
+#clearAll {
+    margin: .5rem;
+}
+
+#clearAll,
+#tableheader td button {
+    padding: .25rem;
+    background-color: var(--font);
+    color: var(--white);
+}
+
+/* Inline validation error message */
+#formError {
+    color: var(--red);
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Featured image card containers on home and schedule pages */
+#imageBlock,
+#scheduleBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--white);
+    border: 4px solid var(--yellow);
+    color: var(--black);
+}
+
+#imageBlock p,
+#scheduleBlock p {
+    margin: 0;
+    font-weight: 500;
+}
+
+#indexImage,
+#scheduleImage {
+    max-width: 500px;
+    width: 100%;
+    height: auto;
+    border: 3px solid var(--peach);
+    flex-shrink: 0;
+}
+
+#scheduleImage {
+    max-width: 100%;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Mobile layout (up to 767px) */
+@media (max-width: 767px) {
+
+    h1,
+    #p-note {
+        width: min(90%, 350px);
+    }
+
+    main {
+        width: 100%;
+    }
+
+    body {
+        width: 100%;
+    }
+
+    .site-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #attendant-name {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+
+    #tableheader th,
+    #tableheader td {
+        padding: 0.75rem;
+        font-size: .75rem;
+    }
+}
+
+/* Tablet layout (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    main {
+        max-width: 720px;
+    }
+
+    h1,
+    #p-note {
+        width: 420px;
+    }
+
+    #tableheader th,
+    #tableheader td {
+        padding: 0.75rem;
+    }
+
+    #indexImage {
+        max-width: 500px;
+    }
+}
+
+/* Desktop layout (1024px and wider) */
+@media (min-width: 1024px) {
+    main {
+        max-width: 960px;
+    }
+
+    h1,
+    #p-note {
+        width: 500px;
+    }
+
+    #registrationForm,
+    #imageBlock,
+    #scheduleBlock {
+        padding: 2rem;
+    }
+
+    #tableheader th,
+    #tableheader td {
+        padding: 1.25rem 1.5rem;
+    }
+
+    #indexImage {
+        max-width: 750px;
+    }
+}
